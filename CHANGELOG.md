@@ -284,6 +284,68 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **code:** fix two `CodeAwareCompressor` AST-reassembly bugs: an exported JS/TS function or class (`export function foo() {`) produced a duplicated `export export` keyword and invalid syntax, because line-based node slicing (used to preserve indentation) pulled in the preceding `export` sibling's text on top of the `export_statement` handler's own prefix reconstruction. Separately, in every supported language, a doc comment immediately above a top-level function, class, or type was detached from its declaration during extraction and re-emitted in a cluster at the end of the compressed output instead of staying attached to what it documents.
 - * **proxy:** Buffered upstream responses containing a `server_tool_use` (or any other unrecognized Anthropic content block) no longer turn a fully-generated response into an HTTP 502. `StreamingMixin._response_to_sse` raised `ValueError` on unknown block types after the entire upstream generation had already been buffered, so a slow-but-successful response failed and the client retried the whole multi-minute request. Unknown blocks are now emitted verbatim in `content_block_start` (following the existing redacted_thinking` pattern), so `server_tool_use`, `server_tool_result`, `mcp_tool_use`, and future block types round-trip ([#1806](https://github.com/headroomlabs-ai/headroom/issues/1806)).
 
+## [0.46.0](https://github.com/headroomlabs-ai/headroom/compare/v0.45.0...v0.46.0) (2026-11-30)
+
+
+### Features
+
+* **release:** define versioned policy contracts ([#3637](https://github.com/headroomlabs-ai/headroom/issues/3637)) ([234c233](https://github.com/headroomlabs-ai/headroom/commit/234c233cc439aedba53b242f02f695de5f90c877))
+
+
+### Bug Fixes
+
+* **anyllm:** pick the error status from the exception, not from substrings ([#4930](https://github.com/headroomlabs-ai/headroom/issues/4930)) ([b02e056](https://github.com/headroomlabs-ai/headroom/commit/b02e056ccab3d7a635742bceb4a951646fdc7695))
+* **asgi:** update content length after request compression ([#5007](https://github.com/headroomlabs-ai/headroom/issues/5007)) ([b9cf195](https://github.com/headroomlabs-ai/headroom/commit/b9cf195acbcb30473699a206c8fed959531acedd))
+* **bedrock:** answer count_tokens from Bedrock CountTokens ([#5056](https://github.com/headroomlabs-ai/headroom/issues/5056)) ([ce8e06c](https://github.com/headroomlabs-ai/headroom/commit/ce8e06cdf020bfcd956fa86702c82ad3ad76b8d8))
+* **bedrock:** answer model discovery from Bedrock and map undated model names ([#5055](https://github.com/headroomlabs-ai/headroom/issues/5055)) ([6a50f22](https://github.com/headroomlabs-ai/headroom/commit/6a50f22cb38df8a57ff628db6540a54932bb786e))
+* **ccr:** count per-result continuation rounds in batch results ([#5043](https://github.com/headroomlabs-ai/headroom/issues/5043)) ([d2014cb](https://github.com/headroomlabs-ai/headroom/commit/d2014cb948d27bd9d411b147a6d203363f70b912))
+* **ccr:** replay captured system prompt in Anthropic continuations ([#5033](https://github.com/headroomlabs-ai/headroom/issues/5033)) ([6f9291f](https://github.com/headroomlabs-ai/headroom/commit/6f9291f7a6a38a9fbc6fff4c72af72182193f3e5))
+* **cli:** only stop the process that listens on the proxy port ([#5021](https://github.com/headroomlabs-ai/headroom/issues/5021)) ([3292b0e](https://github.com/headroomlabs-ai/headroom/commit/3292b0e44072de758205d291d2ee16832d837760))
+* **code-compressor:** don't blame the compressor or trip the breaker for invalid input ([#4975](https://github.com/headroomlabs-ai/headroom/issues/4975)) ([d2d4e0e](https://github.com/headroomlabs-ai/headroom/commit/d2d4e0e6f37ee06fb9609e4d663bc773e046dfa7))
+* **copilot:** attach the operator's Copilot credential only over https on the default port ([#4793](https://github.com/headroomlabs-ai/headroom/issues/4793)) ([52ed66e](https://github.com/headroomlabs-ai/headroom/commit/52ed66e21bb0ccdbaaec76a194e7cd92671c8b94))
+* **deps:** bump cookie to 0.18.3 for RUSTSEC-2026-0594 ([#5015](https://github.com/headroomlabs-ai/headroom/issues/5015)) ([0d62930](https://github.com/headroomlabs-ai/headroom/commit/0d629307b7fd7bb2c28b3f0323181730b32b843e))
+* **deps:** bump url to 2.5.9 for RUSTSEC-2026-0592 ([#4998](https://github.com/headroomlabs-ai/headroom/issues/4998)) ([c059110](https://github.com/headroomlabs-ai/headroom/commit/c0591105f33bf6e99e0338728c5016121116826a))
+* **install:** honor CLAUDE_CONFIG_DIR in claude_settings_path ([#4932](https://github.com/headroomlabs-ai/headroom/issues/4932)) ([fcc5d18](https://github.com/headroomlabs-ai/headroom/commit/fcc5d189d963bbc6f4f393014ef64d20e118d96c))
+* **install:** report a non-object manifest.json as a ManifestError ([#4924](https://github.com/headroomlabs-ai/headroom/issues/4924)) ([15d912e](https://github.com/headroomlabs-ai/headroom/commit/15d912e0bda989f5a469a07973687be139a56810))
+* **install:** tolerate exiting processes in stop_runtime ([#4891](https://github.com/headroomlabs-ai/headroom/issues/4891)) ([#4892](https://github.com/headroomlabs-ai/headroom/issues/4892)) ([c482c1d](https://github.com/headroomlabs-ai/headroom/commit/c482c1da54048842a05970b5b6f472191b86a810))
+* **learn:** pair parallel Gemini calls to the same tool with their own responses ([#4966](https://github.com/headroomlabs-ai/headroom/issues/4966)) ([0fbe8e8](https://github.com/headroomlabs-ai/headroom/commit/0fbe8e87a085497e6d108169edf3cb6df7ba7036))
+* **learn:** read list tool results as their text ([#4969](https://github.com/headroomlabs-ai/headroom/issues/4969)) ([747e499](https://github.com/headroomlabs-ai/headroom/commit/747e499bd4758bcb7f892cf7dccf51ae79d425a4))
+* **lossless:** fold Windows backslash paths in the grep directory fold ([#4956](https://github.com/headroomlabs-ai/headroom/issues/4956)) ([3e0b099](https://github.com/headroomlabs-ai/headroom/commit/3e0b099d0c5928f2ceb2f40e781575231837e136))
+* **lossless:** keep a clock behind a prefix whole in the search fold ([#5041](https://github.com/headroomlabs-ai/headroom/issues/5041)) ([3758742](https://github.com/headroomlabs-ai/headroom/commit/3758742dd253207f07aea1c7b1014fbd705db00f))
+* **memory:** preserve the pre-import sync watermark ([#4452](https://github.com/headroomlabs-ai/headroom/issues/4452)) ([acab981](https://github.com/headroomlabs-ai/headroom/commit/acab981a66859c25dc745c78cf99b5307ccf1613))
+* **memory:** preserve whitespace in operator memory project roots ([#4896](https://github.com/headroomlabs-ai/headroom/issues/4896)) ([d29c462](https://github.com/headroomlabs-ai/headroom/commit/d29c4621a2faedc6957ad7eb0e370361c4cc56ea))
+* **pre-commit:** install httpx in the mypy hook environment ([#4973](https://github.com/headroomlabs-ai/headroom/issues/4973)) ([f29d50c](https://github.com/headroomlabs-ai/headroom/commit/f29d50c912ca8af50f5572d6a13c2c8c861a46a8))
+* **pricing:** add Claude Fable 5.2 and Mythos 5.x rates, and a fable tier ([#4902](https://github.com/headroomlabs-ai/headroom/issues/4902)) ([5dabdeb](https://github.com/headroomlabs-ai/headroom/commit/5dabdeb042cb2c498e48755a3a33f63dc24fcb9b))
+* **proxy:** book WebSocket Responses tool savings and labels per turn ([#5054](https://github.com/headroomlabs-ai/headroom/issues/5054)) ([403e2d4](https://github.com/headroomlabs-ai/headroom/commit/403e2d4fdc3721b86ee2f8cb01797078f8da8c70))
+* **proxy:** bucket invalid model keys into "other" in requests_by_model ([#4949](https://github.com/headroomlabs-ai/headroom/issues/4949)) ([ae9d458](https://github.com/headroomlabs-ai/headroom/commit/ae9d45875b418eec51b8d8e024265b03ad710ead))
+* **proxy:** count Kiro's tool and output savings on /v1/responses ([#5053](https://github.com/headroomlabs-ai/headroom/issues/5053)) ([89dce1b](https://github.com/headroomlabs-ai/headroom/commit/89dce1bb25b1425e8fec1f7d34c9263110eb79b1))
+* **proxy:** dial the x-headroom-base-url the route checked on /v1/alpha/search ([#5016](https://github.com/headroomlabs-ai/headroom/issues/5016)) ([385474c](https://github.com/headroomlabs-ai/headroom/commit/385474c42eed1d6fdfb42fc203aa79915eeeac87))
+* **proxy:** keep the Agent subagent tool resident under tool search ([#4994](https://github.com/headroomlabs-ai/headroom/issues/4994)) ([ff1851a](https://github.com/headroomlabs-ai/headroom/commit/ff1851a954fc2e899bcf2359ee06645edc3e6b0d))
+* **proxy:** key the OpenAI response cache on the requested audio config ([#4823](https://github.com/headroomlabs-ai/headroom/issues/4823)) ([3510d80](https://github.com/headroomlabs-ai/headroom/commit/3510d80e750db3b198089a6b9f6fb5ccdc65d344))
+* **proxy:** name the exception type in the unexpected streaming error log ([#4972](https://github.com/headroomlabs-ai/headroom/issues/4972)) ([617bbe9](https://github.com/headroomlabs-ai/headroom/commit/617bbe928aa0c5490d7253b97aa87397f4d8b484))
+* **proxy:** refuse 6to4 upstream addresses on every Python release ([#5017](https://github.com/headroomlabs-ai/headroom/issues/5017)) ([3c0fc1c](https://github.com/headroomlabs-ai/headroom/commit/3c0fc1cede3af32808e00bf196bc9fe81784b8e3))
+* **proxy:** reject peer containers in the loopback/gateway guard ([#5028](https://github.com/headroomlabs-ai/headroom/issues/5028)) ([4c61156](https://github.com/headroomlabs-ai/headroom/commit/4c6115678cbff3440dbbbc7100ca627891b76419))
+* **proxy:** skip a leading UTF-8 BOM when reconstructing closed SSE ([#4822](https://github.com/headroomlabs-ai/headroom/issues/4822)) ([f213271](https://github.com/headroomlabs-ai/headroom/commit/f21327105ae8843828b5733fb25f1179a0a3ca37))
+* **router:** drop cached results whose CCR markers were evicted ([#4796](https://github.com/headroomlabs-ai/headroom/issues/4796)) ([#4798](https://github.com/headroomlabs-ai/headroom/issues/4798)) ([db9d21b](https://github.com/headroomlabs-ai/headroom/commit/db9d21b957aa08bcb738dd0c2f6b485137d5800a))
+* **savings:** don't double-charge inferred cache writes in lifetime input cost ([#4961](https://github.com/headroomlabs-ai/headroom/issues/4961)) ([#5035](https://github.com/headroomlabs-ai/headroom/issues/5035)) ([df4477f](https://github.com/headroomlabs-ai/headroom/commit/df4477f2753afc65528d2560429a62d33a730d26))
+* **sdk:** preserve compact server-sent event data fields ([#5009](https://github.com/headroomlabs-ai/headroom/issues/5009)) ([5d3f856](https://github.com/headroomlabs-ai/headroom/commit/5d3f8560e9fa97ecd81814b0d014fd22b239ed08))
+* **tokenizers:** keep HuggingFace count_message from going negative ([#4821](https://github.com/headroomlabs-ai/headroom/issues/4821)) ([b20b264](https://github.com/headroomlabs-ai/headroom/commit/b20b2641d8eaac5f1085ad31ecbd2ea599bc62b2))
+* **tool-search:** treat Claude Code's ToolSearch as the resolver for its deferred tools ([#4971](https://github.com/headroomlabs-ai/headroom/issues/4971)) ([2c17627](https://github.com/headroomlabs-ai/headroom/commit/2c17627e03a67945b35d11eb2a5289276646d889))
+* **transforms:** make the CCR marker and INI assignment regexes linear ([#5014](https://github.com/headroomlabs-ai/headroom/issues/5014)) ([6495e60](https://github.com/headroomlabs-ai/headroom/commit/6495e601084c3472217e2a51e807a5e90db9c32a))
+* **wrap:** explain why routed Claude sessions start without Code Mode ([#5067](https://github.com/headroomlabs-ai/headroom/issues/5067)) ([93a5d5d](https://github.com/headroomlabs-ai/headroom/commit/93a5d5dc417e1a1b26a3d5bcacb2e3c4a455f1de))
+
+
+### Performance Improvements
+
+* **proxy:** run the Responses waste-signal parse off the event loop ([#5079](https://github.com/headroomlabs-ai/headroom/issues/5079)) ([2b0e98f](https://github.com/headroomlabs-ai/headroom/commit/2b0e98f58b42a931893ebf27db8491af938f55d9))
+
+
+### Dependencies
+
+* bump anyhow from 1.0.104 to 1.0.105 in the cargo-minor-patch group ([#5058](https://github.com/headroomlabs-ai/headroom/issues/5058)) ([cf13072](https://github.com/headroomlabs-ai/headroom/commit/cf1307298eff60ed1a36a7376fa494b2030b2282))
+* Bump rusqlite from 0.41.1 to 0.43.0 ([#4948](https://github.com/headroomlabs-ai/headroom/issues/4948)) ([b463d59](https://github.com/headroomlabs-ai/headroom/commit/b463d59ed925cc8af80a4a9d1bdbe53e76948e62))
+* Bump the cargo-minor-patch group across 1 directory with 10 updates ([#5036](https://github.com/headroomlabs-ai/headroom/issues/5036)) ([8c206dd](https://github.com/headroomlabs-ai/headroom/commit/8c206ddf53c89424a84ad5e308d87c9d769e6aef))
+
 ## [0.45.0](https://github.com/headroomlabs-ai/headroom/compare/v0.44.0...v0.45.0) (2026-11-22)
 
 
